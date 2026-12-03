@@ -10,7 +10,6 @@ tags:
 
 # Phòng Công nghệ
 
-_
 
 ## 📒 Ghi chú trong phòng
 ```dataview

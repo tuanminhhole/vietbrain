@@ -6,24 +6,23 @@ tags:
   - MOC/Projects
 ---
 
-# 🗺️ Sub-MOC: Dự án
+# Bản đồ Dự án
 
-_Bản đồ điều hướng các dự án trong `01_brain_dự_án/`. Mỗi dự án 1 thư mục con; tạo 1 note tổng quan cùng tên thư mục và liên kết vào đây._
+Điều hướng các dự án trong `01_brain_dự_án/`. Mỗi dự án một ghi chú `01_brain_dự_án/<tên dự án>.md` theo khung [[Dự án mẫu]]. Tạo ghi chú mới thì thêm một dòng vào danh sách ghi tay bên dưới, vì AI không chạy được Dataview.
 
----
+## Danh sách dự án (ghi tay)
 
-## 📋 Danh sách dự án (Dataview)
+- [[Dự án mẫu]] - khung mẫu, xoá khi đã có dự án thật
+
+## Danh sách tự động (Dataview, chỉ hiện trong Obsidian)
+
 ```dataview
 LIST
 FROM "01_brain_dự_án"
-WHERE file.folder != "01_brain_dự_án"
 SORT file.name ASC
 ```
 
-> 💡 Xem ví dụ: [[01_brain_dự_án/Dự án mẫu/Dự án mẫu|💡 Dự án mẫu]] (xóa khi không cần).
+## Liên kết
 
----
-
-## 🔗 Liên kết
-- [[50_Bản_đồ/Trang chủ|🎛️ Trang chủ]]
-- [[50_Bản_đồ/Bản đồ Content|✍️ Bản đồ Content]]
+- [[Trang chủ]]
+- [[Bản đồ Content]]

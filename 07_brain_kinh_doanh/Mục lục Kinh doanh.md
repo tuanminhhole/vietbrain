@@ -10,7 +10,6 @@ tags:
 
 # Phòng Kinh doanh
 
-_
 
 ## 📒 Ghi chú trong phòng
 ```dataview

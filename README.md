@@ -1,177 +1,302 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="vietbrain — Bộ Não Thứ Hai tiếng Việt cho Obsidian" width="100%">
+<img src="assets/banner.svg" alt="vietbrain: bộ não chung cho Claude Code, Codex, Antigravity" width="100%">
 
-# 🧠 vietbrain
+# vietbrain
 
-### Bộ khung **"Bộ Não Thứ Hai"** tiếng Việt cho Obsidian — sẵn sàng vận hành cùng AI Agent
+### Claude Code hết quota giữa chừng? Mở Codex, nó vẫn biết bạn đang làm tới đâu.
 
-*Tải về → mở bằng Obsidian → dùng được ngay. Một "căn nhà tri thức" có tổ chức, khoa học, và biết tự bảo trì.*
+*vietbrain là bộ não chung cho Claude Code, Codex, Antigravity: một bộ bối cảnh, một bộ luật, một chỗ bàn giao. Toàn bộ là file Markdown trong một thư mục bạn tự giữ.*
 
-![Obsidian](https://img.shields.io/badge/Obsidian-Vault-7C3AED?logo=obsidian&logoColor=white)
-![Language](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t-da291c)
-![Method](https://img.shields.io/badge/PARA%20%2B%20Zettelkasten%20%2B%20MOC%20%2B%20CODE-2DB7A3)
-![AI](https://img.shields.io/badge/AI%20Agent-OpenClaw%20ready-F0A020)
-![License](https://img.shields.io/badge/License-MIT-3FB950)
+<p align="center">
+  <a href="https://github.com/tuanminhhole/vietbrain/releases"><img src="https://img.shields.io/badge/release-v2.0.0-A8C5B5?style=flat-square&labelColor=2B3A55" alt="Release v2.0.0" /></a>
+  <a href="https://github.com/tuanminhhole/vietbrain?tab=MIT-1-ov-file"><img src="https://img.shields.io/badge/license-MIT-F3C9A6?style=flat-square&labelColor=2B3A55" alt="MIT License" /></a>
+  <a href="https://github.com/tuanminhhole/vietbrain/stargazers"><img src="https://img.shields.io/github/stars/tuanminhhole/vietbrain?style=flat-square&color=F2DCA0&labelColor=2B3A55&logo=github&logoColor=F4ECD8" alt="GitHub Stars" /></a>
+</p>
+
+![Tiếng Việt](https://flagcdn.com/20x15/vn.png) **Tiếng Việt** · [![English](https://flagcdn.com/20x15/gb.png) English](README.en.md)
+
+<img src="assets/demo.gif" alt="Demo: Claude Code trả lời từ TASKS.md, rồi Codex làm tiếp đúng việc đó" width="100%">
+
+<sub>Demo dựng bằng kịch bản terminal. Dự án và câu trả lời là dữ liệu giả lập, file và luồng bàn giao là thật.</sub>
+
+> Mã nguồn mở, miễn phí. Không cài plugin, không chạy dịch vụ nền. Tất cả là file Markdown bạn tự đọc, tự sửa, để trong git, mở bằng Obsidian hay editor nào cũng được.
 
 </div>
 
 ---
 
-## 🎁 vietbrain là gì?
+## Có gì mới ở v2
 
-`vietbrain` là **bộ khung Obsidian** giúp bạn dựng một **Bộ não thứ hai** (Second Brain) bài bản trong 5 phút, **hoàn toàn bằng tiếng Việt**. Nó kết hợp những phương pháp quản lý tri thức tốt nhất thế giới — **PARA** (Tiago Forte), **Zettelkasten** (Niklas Luhmann), **MOC** (Maps of Content) và quy trình **CODE** — rồi gói lại theo mô hình **"Phòng Tri Thức"** dễ hiểu cho người Việt.
-
-Điểm đặc biệt: vault được thiết kế để **một AI Agent (OpenClaw) vận hành cùng bạn** — tự dọn dẹp, tự nhắc ôn tập theo lịch và nhắn tin hỏi ý kiến bạn qua Zalo/Telegram. (Phần AI là **tùy chọn** — không cài vẫn dùng tốt.)
-
-> 🇻🇳 Một món quà mở cho cộng đồng. Tải về, xài, chỉnh theo ý bạn — thoải mái.
-
----
-
-## ✨ So với các template free khác, vietbrain hơn ở đâu?
-
-| Tiêu chí | Template phổ biến khác | **vietbrain** |
-|---|:---:|:---:|
-| **Ngôn ngữ** | Tiếng Anh | ✅ **Tiếng Việt hoàn toàn** |
-| **AI** | CLI gọi thủ công (Claude Code/Copilot) | ✅ **AI Agent always-on** (OpenClaw) + **Zalo/Telegram** + **cron tự bảo trì** |
-| **Graph view** | Mặc định (rối) | ✅ **Tô màu sẵn theo từng phòng** |
-| **Cấu trúc** | PARA *hoặc* Zettelkasten thuần | ✅ **Hybrid**: Phòng tri thức đời sống + PARA + Zettelkasten + MOC + CODE |
-| **Phòng trống** | Để trống, khó bắt đầu | ✅ Mỗi phòng có **Mục lục tự liệt kê** (Dataview) |
-| **Quản trị** | Tản mát | ✅ **Hiến pháp Vault** — 1 nguồn chân lý cho mọi quy tắc |
+- Đổi hướng từ bản v1 (vault Obsidian cho một bot AI chạy nền) sang **bộ não dùng chung cho các AI code**: Claude Code, Codex, Antigravity, Gemini CLI, Cursor.
+- `CONTEXT.md` nạp mọi phiên, `AGENTS.md` là luật chung, `CLAUDE.md` và `GEMINI.md` chỉ trỏ về.
+- Hộp thư bàn giao giữa các AI và khối "Đang dở" trong `TASKS.md` của từng repo.
+- Ba skill dùng chung lấy từ bộ đang chạy thật: viết bài, tra cứu pháp luật, tạo PDF theo nhận diện.
+- Script cài đặt, script cài skill bên thứ ba, script đo token.
 
 ---
 
-## 🗂️ Cấu trúc
+## Vì sao cần
 
-```
-🧠 PHÒNG TRI THỨC (theo chủ đề cuộc sống)
-00_Hộp_thư_đến/        📥 Thu thập mọi thứ vào đây trước (Inbox)
-01_brain_dự_án/        💼 Dự án đang làm / đã làm
-02_brain_content/      ✍️ Nội dung viết (0_Nháp, 1_Đã_đăng)
-03_brain_công_nghệ/    💻 Lập trình, kỹ thuật, AI
-04_brain_open_source/  🦞 Repo hay, mã nguồn mở
-05_brain_tài_chính/    💰 Tài chính, đầu tư
-06_brain_bất_động_sản/ 🏠 Bất động sản
-07_brain_kinh_doanh/   📈 Kinh doanh, marketing
-08_brain_phát_triển_bản_thân/ 🌱 Kỹ năng, tư duy, hồ sơ
-09_brain_bài_học/      🎓 Bài học đúc kết
+Mỗi AI có "memory" riêng: cuốn sổ nó tự ghi vài dòng về bạn, nó giữ, mỗi con một cuốn, không mang qua con khác được. Đổi AI là phải kể lại từ đầu: dự án gì, chạy ở đâu, đang làm tới đâu.
 
-⚙️ KHUNG VẬN HÀNH
-50_Bản_đồ/             🗺️ Bản đồ tri thức (MOC) — bắt đầu ở "Trang chủ"
-60_Nhật_ký/            📅 Nhật ký hàng ngày (khung 4F)
-90_Lưu_trữ/            🗄️ Lưu trữ cái đã xong
-99_Hệ_thống/           ⚙️ Hiến pháp, Templates, hướng dẫn
+vietbrain đặt trí nhớ **ra ngoài AI**: một thư mục trên máy bạn, bạn tự giữ và tự sửa. AI nào trỏ vào cũng hiểu toàn cảnh ngay, không cần bạn giải thích lại. Luật và skill nằm sẵn trong đó, nên mỗi phiên nạp ít token hơn và bạn không phải nhớ mình đang có gì.
+
+## Ý tưởng chính
+
+1. **Luật nằm trong file, không nằm trong trí nhớ của AI.** AI nén context hay mở phiên mới thì vẫn đọc lại file.
+2. **Một nguồn sự thật.** Bối cảnh chỉ viết ở `CONTEXT.md`, luật vận hành chỉ viết ở `AGENTS.md`. `CLAUDE.md`, `GEMINI.md` chỉ trỏ về, không chép.
+3. **Nạp ít, tra khi cần.** Mỗi phiên chỉ nạp `CONTEXT.md`, `AGENTS.md` và mục lục. Ghi chú chi tiết chỉ mở khi việc cần.
+4. **Hai lớp: thô và đã lọc.** Dữ liệu thô đổ vào hộp thư mỗi ngày, định kỳ cho AI đọc lại, bỏ rác, gộp trùng, cái còn giá trị mới thành ghi chú trong phòng tương ứng.
+5. **Bàn giao nằm trên đĩa.** Việc đang dở ghi vào `TASKS.md` của repo, thư giữa các AI ghi vào `00_Hộp_thư_đến/Bàn giao/`.
+
+---
+
+## Bắt đầu nhanh
+
+### Cách 1. Nhờ AI setup (khuyên dùng)
+
+```bash
+git clone https://github.com/tuanminhhole/vietbrain ~/vietbrain
+cd ~/vietbrain
 ```
 
-> 💡 Cứ **thêm/xóa/đổi tên phòng** theo cuộc sống của bạn: `10_brain_sức_khỏe/`, `11_brain_du_lịch/`...
+Mở Claude Code, Codex hay Antigravity ngay trong thư mục đó và nói:
 
-### 🗺️ Sơ đồ luồng tri thức
+> Setup bộ não này cho tôi, dự án của tôi nằm ở `<thư mục>`.
 
-```mermaid
-flowchart TB
-    IN["📥 00_Hộp_thư_đến<br/>(Thu thập)"]
-    subgraph ROOMS["🧠 Phòng Tri Thức (brain_*)"]
-      direction LR
-      P1["💼 Dự án"]
-      P2["✍️ Content"]
-      P3["💻 Công nghệ"]
-      P4["🦞 Open Source"]
-      P5["💰 Tài chính"]
-      P6["🏠 BĐS"]
-      P7["📈 Kinh doanh"]
-      P8["🌱 Bản thân"]
-      P9["🎓 Bài học"]
-    end
-    DAY["📅 60_Nhật_ký<br/>(4F)"]
-    MAP["🗺️ 50_Bản_đồ<br/>(MOC điều hướng)"]
-    ARC["🗄️ 90_Lưu_trữ"]
-    IN -->|"phân loại"| ROOMS
-    DAY -->|"đúc kết"| ROOMS
-    ROOMS --> MAP
-    ROOMS -->|"hết giá trị"| ARC
+AI đọc `AGENTS.md` mục "setup", hỏi bạn vài câu để điền `CONTEXT.md`, quét từng dự án để tạo ghi chú, chép file mẫu vào từng repo và báo số token mỗi phiên sẽ nạp. Nó không commit và không sửa file ngoài thư mục khi bạn chưa đồng ý.
+
+### Cách 2. Làm tay
+
+```bash
+git clone https://github.com/tuanminhhole/vietbrain ~/vietbrain
+cd ~/vietbrain && ./cai-dat.sh
 ```
 
----
+1. `cai-dat.sh` tạo file luật toàn máy cho từng AI (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`), chỉ tạo file chưa có, không ghi đè. File nào đã có thì script in ra dòng bạn cần tự thêm.
+2. Sửa `CONTEXT.md` theo bạn và dự án của bạn.
+3. Chép 4 file trong `mau-repo/` vào gốc mỗi repo code, sửa phần riêng.
+4. Trong Claude Code gõ `/context`, xem mục "Memory files" để biết mỗi phiên tốn bao nhiêu token cho bối cảnh.
 
-## 🚀 Bắt đầu trong 5 phút
+### Cập nhật bản mới
 
-1. **Tải repo** này về (Code → Download ZIP, hoặc `git clone`).
-2. Mở **Obsidian** → *Open folder as vault* → chọn thư mục `vietbrain`.
-3. Mở **`50_Bản_đồ/Trang chủ.md`** — đây là cửa chính, điều hướng mọi thứ.
-4. (Khuyến nghị) Vào *Settings → Community plugins*, bật **Dataview**, **Templater**, **Calendar** để các bảng tự động chạy.
-5. Bắt đầu: gõ ý tưởng vào `00_Hộp_thư_đến/`, cuối tuần dọn vào đúng phòng.
-
-> Vault dùng được **ngay lập tức** với plugin lõi (Daily Notes, Templates, Graph). Dataview chỉ để các danh sách tự cập nhật.
-
----
-
-## 🧭 Triết lý vận hành (CODE)
-
-**Capture → Organize → Distill → Express**
-Thu thập vào Inbox → Sắp xếp vào đúng phòng → Chưng cất thành ghi chú nguyên tử (1 ý/note, hiểu trong 10 giây) → Dùng tri thức tạo ra đầu ra. Ôn tập ngắt quãng **7 → 30 → 90 → 180 ngày**.
-
-```mermaid
-flowchart LR
-    C["📥 Capture<br/>Thu thập"] --> O["🗂️ Organize<br/>Vào đúng phòng"] --> D["💧 Distill<br/>Note nguyên tử"] --> E["🚀 Express<br/>Tạo đầu ra"]
-    E -.->|"Ôn tập 7 / 30 / 90 / 180 ngày"| C
+```bash
+cd ~/vietbrain && git pull
 ```
 
-Chi tiết đầy đủ: đọc **[Hiến pháp Vault](99_Hệ_thống/vault-constitution.md)**.
+Ghi chú của bạn nằm trong các phòng `brain_*`, không bị đụng. `CONTEXT.md` là của bạn nên có thể báo conflict khi kéo: giữ bản của bạn. Chỉ `AGENTS.md`, script và skill thay đổi theo bản mới; đọc `CHANGELOG.md` trước khi kéo.
 
 ---
 
-## 🤖 (Tùy chọn) Kết nối AI Agent
+## Yêu cầu
 
-Vault được thiết kế để **OpenClaw** vận hành cùng bạn: tự quét vault theo lịch, đề xuất dọn dẹp/ôn tập, và **nhắn tin hỏi ý kiến bạn qua Zalo/Telegram trước khi làm gì** (không bao giờ tự xóa file).
-
-👉 Xem **[Hướng dẫn Cài đặt OpenClaw](99_Hệ_thống/Hướng%20dẫn%20Cài%20đặt%20OpenClaw.md)** và điền thông tin vào **[AGENT.md](AGENT.md)**.
+- Ít nhất một AI code: [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Codex CLI](https://github.com/openai/codex), [Antigravity](https://antigravity.google) hoặc Gemini CLI, Cursor.
+- `git`. Obsidian không bắt buộc.
+- Skill `tao-pdf-nhan-dien` cần thêm Python 3 và Chrome; skill thiết kế web cần Node 22.
 
 ---
 
-## 🎨 Mẹo: Graph view đã được tô màu sẵn
+## Hướng dẫn từng bước
 
-Repo kèm sẵn cấu hình Graph (`.obsidian/graph.json`): mỗi phòng một màu, ẩn node rác, lọc bỏ template. Mở **Graph view** là thấy bộ não gọn gàng, có tổ chức ngay.
+### 1. Điền bối cảnh
 
-<!-- 📸 Mẹo: chụp Graph view của bạn, lưu thành assets/graph.png rồi bỏ comment dòng dưới để khoe ảnh thật:
-<div align="center"><img src="assets/graph.png" alt="Graph view" width="80%"></div>
--->
+`CONTEXT.md` có năm mục: bạn là ai và cách bạn muốn AI làm việc, danh sách dự án, hạ tầng, luật cứng, tra thêm ở đâu. Giữ file dưới khoảng 3.000 token vì nó nạp vào mọi phiên của mọi dự án. Trạng thái và lịch sử để ở ghi chú riêng, không nhét vào đây.
+
+### 2. Nối từng repo code
+
+Chép `mau-repo/{CLAUDE,AGENTS,GEMINI,TASKS}.md` vào gốc repo. `AGENTS.md` ghi lệnh chạy, lệnh test, nhánh. `TASKS.md` có khối "Đang dở" là chỗ bàn giao. `CLAUDE.md` và `GEMINI.md` chỉ trỏ về `AGENTS.md`.
+
+### 3. Đổi AI khi hết quota
+
+1. AI đang làm cập nhật khối "Đang dở" trong `TASKS.md`: nhánh, commit, đã làm gì, bước tiếp theo, lệnh test, quyết định đã chốt.
+2. Mở AI khác trong cùng repo, nói: "đọc khối Đang dở trong TASKS.md rồi làm tiếp".
+3. AI mới tự đọc `CONTEXT.md`, `AGENTS.md` và khối đó, rồi làm tiếp. Không đoán, không làm lại từ đầu.
+
+### 4. Nuôi bộ não mỗi ngày
+
+- Link hay, ghi chú vội, bài học vừa rút ra: ném vào `00_Hộp_thư_đến/`, không cần sắp xếp.
+- Định kỳ nói với AI: "dọn hộp thư". Nó đọc, lọc, viết thành ghi chú ngắn vào đúng phòng, thêm một dòng mục lục, liệt kê cái trùng và cái cũ để bạn duyệt. Nó không tự xoá.
+- Bị bạn sửa hay gặp lỗi thì AI ghi một bài học vào `09_brain_bài_học/`. Bài học áp cho mọi dự án và bạn đã duyệt mới đưa lên `CONTEXT.md` thành một dòng luật.
+
+### 5. Giữ bộ não gọn
+
+- Chạy `./do-kich-thuoc.sh` mỗi tuần để biết phần nạp mọi phiên đang nặng bao nhiêu.
+- Chỉ đưa vào thứ nói về bạn, dự án, công ty và cách bạn muốn AI làm việc. Đọc gì hay cũng ném vào thì AI nạp nặng, tốn quota mà hiểu bạn chưa chắc hơn.
+- Không đưa vào vault: mật khẩu, API key, token, khoá SSH, dữ liệu cá nhân của khách.
+
+---
+
+## Cấu trúc
+
+| Đường dẫn | Chứa gì |
+|---|---|
+| `CONTEXT.md` | Bối cảnh gốc, nạp vào mọi phiên. Giữ dưới khoảng 3.000 token |
+| `AGENTS.md` | Luật vận hành vault cho mọi AI, có mục "setup" |
+| `CLAUDE.md`, `GEMINI.md` | Chỉ trỏ về `AGENTS.md` |
+| `00_Hộp_thư_đến/` | Tài liệu thô mới nạp. Bên trong có `Bàn giao/` (thư giữa các AI) và `Ghi chú phiên/` (tóm tắt cuối phiên) |
+| `01_brain_dự_án/` | Mỗi dự án một ghi chú |
+| `02_brain_content/` đến `10_brain_marketing/` | Các phòng tri thức: content, công nghệ, mã nguồn mở, tài chính, bất động sản, kinh doanh, phát triển bản thân, marketing |
+| `09_brain_bài_học/` | Bài học đã thành luật, có mục lục |
+| `50_Bản_đồ/Trang chủ.md` | Điểm bắt đầu để tìm |
+| `60_Nhật_ký/`, `90_Lưu_trữ/` | Nhật ký hằng ngày (Obsidian daily note), dự án và ghi chú đã xong |
+| `99_Hệ_thống/` | Hiến pháp vault, mẫu ghi chú, quy trình dọn vault |
+| `.agents/skills/` | Skill dùng chung, `.claude/skills` trỏ vào đây |
+| `mau-repo/` | Bốn file mẫu để chép vào từng repo code |
+| `cai-dat.sh` | Tạo file luật toàn máy cho từng AI |
+| `cai-skill.sh` | Cài skill bên thứ ba vào `.agents/skills/` |
+| `do-kich-thuoc.sh` | Ước lượng token mỗi phiên phải nạp |
+
+---
+
+## Skill có sẵn
+
+Skill nằm ở `.agents/skills/`, mọi AI đọc chung. Bạn chỉ nhắc đúng từ khoá là AI tự mở skill, không cần nhớ mình có gì. Bảng đầy đủ ở [`.agents/skills/README.md`](.agents/skills/README.md).
+
+| Skill | Làm gì | Nguồn |
+|---|---|---|
+| `viet-bai` | Viết bài đăng theo giọng của bạn | repo này |
+| `tra-cuu-phap-luat` | Tra cứu pháp luật Việt Nam, trích nguyên văn có toạ độ Điều Khoản Điểm, xử lý văn bản sửa đổi chồng chéo. Hợp với người tự lo pháp lý, kế toán cho công ty nhỏ. Không thay thế luật sư | repo này |
+| `tao-pdf-nhan-dien` | Dựng hợp đồng, báo giá, phiếu thu ra PDF đúng nhận diện của bạn, có VietQR. Khai thông tin công ty vào `nhan-dien.md` một lần | repo này |
+| `impeccable` | Soát và sửa giao diện cho khỏi mùi AI | [pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache 2.0, cài bằng `./cai-skill.sh` |
+| `design-taste-frontend` | Thiết kế web bớt mùi AI, có bộ kiểm trong trình duyệt thật | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT, khoảng 40 MB, cài bằng `./cai-skill.sh` |
+
+---
+
+## <img src="assets/obsidian.svg" width="22" alt="" valign="middle"> Mở bằng Obsidian
+
+Thư mục vietbrain tự nó là một vault Obsidian, không phải tạo gì thêm. Obsidian để bạn đọc, liên kết, xem đồ thị; AI đọc cùng những file đó qua CLI. Sửa bên nào bên kia thấy ngay.
+
+1. Tải [Obsidian](https://obsidian.md), mở lên chọn **Open folder as vault**, trỏ vào thư mục `~/vietbrain` vừa clone.
+2. Obsidian đọc cấu hình có sẵn trong `.obsidian/` (giao diện, daily note, template, danh sách plugin). Lần đầu mở sẽ hỏi có tin cậy vault không, chọn Trust.
+3. Muốn trang mục lục tự liệt kê thì vào Settings, Community plugins, cài và bật Dataview. Repo chỉ khai tên plugin, không kèm file plugin.
+4. Daily note dùng mẫu trong `99_Hệ_thống/`, ghi vào `60_Nhật_ký/`. Ghi chú mới tạo trong Obsidian cũng nằm trong vault, AI đọc được bình thường.
+
+Không dùng Obsidian cũng không sao: mở bằng VS Code hay editor nào cũng được, chỉ mất đồ thị liên kết và mục lục tự động.
+
+---
+
+## Câu hỏi thường gặp
+
+<details>
+<summary><b>Khác gì memory của Claude hay ChatGPT?</b></summary>
+
+Memory là sổ AI tự ghi, nó quyết định ghi gì, mỗi AI một cuốn. vietbrain là thư mục bạn giữ, bạn sửa, AI nào cũng đọc được. Hai thứ không thay nhau: làm việc trên vietbrain thì memory của AI cũng tự khớp theo.
+
+</details>
+
+<details>
+<summary><b>Phải dùng Obsidian không?</b></summary>
+
+Không. Mở bằng VS Code hay editor nào cũng được. Obsidian chỉ thêm đồ thị liên kết và mục lục Dataview cho người xem, xem mục "Mở bằng Obsidian" ở trên. AI không chạy Dataview nên `AGENTS.md` dặn AI thêm dòng mục lục bằng tay.
+
+</details>
+
+<details>
+<summary><b>Có đưa code vào vault không?</b></summary>
+
+Không. Vault chỉ giữ ghi chú về dự án. Code ở repo của nó, repo có `AGENTS.md` và `TASKS.md` riêng trỏ về vault.
+
+</details>
+
+<details>
+<summary><b>Antigravity không đọc `CLAUDE.md` thì sao?</b></summary>
+
+Đúng, Antigravity và Codex đọc `AGENTS.md`, không đọc `CLAUDE.md`. Vì vậy luật chỉ viết ở `AGENTS.md`, còn `CLAUDE.md` chỉ có một dòng `@AGENTS.md`.
+
+</details>
+
+<details>
+<summary><b>Dùng trên Windows được không?</b></summary>
+
+Được. Chỉ có `.claude/skills` là liên kết tượng trưng (symlink) trỏ vào `.agents/skills`; Windows chưa bật symlink thì git tạo ra một file chữ thay vì liên kết. Khi đó xoá file đó đi và chạy `mklink /D .claude\skills ..\.agents\skills` trong cmd quyền admin, hoặc bật Developer Mode rồi clone lại.
+
+</details>
+
+<details>
+<summary><b>Dùng bản CLI hay bản Desktop?</b></summary>
+
+Cùng một bộ não dùng được cả hai. Riêng Claude Code, bản CLI nạp ít token hơn bản Desktop trong cùng thư mục, nên khi quota sắp hết thì mở CLI.
+
+</details>
+
+---
+
+## Học từ đâu
+
+- [AGENTS.md](https://agents.md): chuẩn mở cho file hướng dẫn AI code, được Codex, Cursor, Gemini CLI đọc.
+- [LLM Wiki của Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): tài liệu thô để nguyên, AI viết và giữ wiki. Ba việc: nạp, hỏi, dọn.
+- [Cline Memory Bank](https://docs.cline.bot/features/memory-bank): ghi "đang làm gì" và "tiến độ" ra file để phiên sau làm tiếp.
+- [obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain): sổ ghi chung để nhiều AI biết AI khác đã làm gì.
+
+---
+
+## Ghi công
+
+- [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) và [pbakaus/impeccable](https://github.com/pbakaus/impeccable): hai skill thiết kế cài qua `cai-skill.sh`.
+- Logo Obsidian, Claude Code và OpenAI lấy từ [thesvg.org](https://thesvg.org) (MIT), logo Antigravity là biểu tượng chính thức của [antigravity.google](https://antigravity.google). Logo thuộc về chủ sở hữu tương ứng.
+- [Kanit](https://fonts.google.com/specimen/Kanit) (SIL OFL): font có đủ dấu tiếng Việt dùng trong skill tạo PDF.
+- [Obsidian](https://obsidian.md) và cộng đồng PKM Việt Nam đã góp ý cho bản v1.
+
+---
+
+## Tác giả và đóng góp
+
+Làm bởi **[tuanminhhole (Kent)](https://github.com/tuanminhhole)**, người sáng lập [MonkeyTech](https://monkeytech.vn), từ bộ não đang dùng thật để điều hành công ty cùng nhiều AI. Bản chia sẻ đã gọt hết thông tin riêng, chỉ giữ khung và luật.
+
+Góp ý và PR đều được hoan nghênh. Thấy hữu ích thì cho repo một ngôi sao để nhiều người tìm thấy hơn.
+
+---
+
+## Hệ sinh thái MonkeyTech
+
+Các sản phẩm cùng nhà, đều được nuôi bằng một bộ não như thế này:
 
 <div align="center">
-  <img src="assets/banner.svg" alt="vietbrain" width="60%">
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><a href="https://monkeytech.vn"><img src="https://monkeytech.vn/brand/monkeytech/monkeytech-icon-128.webp?v=3" width="56" alt="MonkeyTech"><br><sub><b>MonkeyTech</b></sub></a><br><sub>AI và chuyển đổi số</sub></td>
+<td align="center" valign="top" width="33%"><a href="https://agent.monkeytech.vn"><img src="https://monkeytech.vn/brand/agent/agent-icon-128.webp?v=3" width="56" alt="MonkeyAgent"><br><sub><b>MonkeyAgent</b></sub></a><br><sub>Trợ lý AI Zalo, Telegram</sub></td>
+<td align="center" valign="top" width="33%"><a href="https://api.monkeytech.vn"><img src="https://monkeytech.vn/brand/api/api-icon-128.webp?v=3" width="56" alt="MonkeyAPI"><br><sub><b>MonkeyAPI</b></sub></a><br><sub>Cổng API AI</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="https://pay.monkeytech.vn"><img src="https://monkeytech.vn/brand/monkeypay/monkeypay-icon-128.webp?v=3" width="56" alt="MonkeyPay"><br><sub><b>MonkeyPay</b></sub></a><br><sub>Cổng thanh toán</sub></td>
+<td align="center" valign="top" width="33%"><a href="https://hrm.monkeytech.vn"><img src="https://monkeytech.vn/brand/hrm/hrm-icon-128.webp?v=3" width="56" alt="MonkeyHRM"><br><sub><b>MonkeyHRM</b></sub></a><br><sub>Chấm công, lương</sub></td>
+<td align="center" valign="top" width="33%"><a href="https://pos.monkeytech.vn"><img src="https://monkeytech.vn/brand/pos/pos-icon-128.webp?v=3" width="56" alt="MonkeyPOS"><br><sub><b>MonkeyPOS</b></sub></a><br><sub>Bán hàng tại quầy</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="https://salon.monkeytech.vn"><img src="https://monkeytech.vn/brand/salon/salon-icon-128.webp?v=3" width="56" alt="MonkeySalon"><br><sub><b>MonkeySalon</b></sub></a><br><sub>Salon, barber, nail</sub></td>
+<td align="center" valign="top" width="33%"><a href="https://vps.monkeytech.vn"><img src="https://monkeytech.vn/brand/vps/vps-icon-128.webp?v=3" width="56" alt="MonkeyVPS"><br><sub><b>MonkeyVPS</b></sub></a><br><sub>Máy chủ ảo tại VN</sub></td>
+<td align="center" valign="top" width="33%"><a href="https://connect.monkeytech.vn"><img src="https://monkeytech.vn/brand/connect/connect-icon-128.webp?v=3" width="56" alt="MonkeyConnect"><br><sub><b>MonkeyConnect</b></sub></a><br><sub>Nối Fanpage, Instagram</sub></td>
+</tr>
+</table>
 </div>
 
----
+**Repo mã nguồn mở cùng tác giả**
 
-## 📜 License
-
-[MIT](LICENSE) — tự do dùng, sửa, chia sẻ, kể cả thương mại. Chỉ cần giữ ghi công.
-
-## 🙌 Tác giả & Đóng góp
-
-Làm bởi **tuanminhhole (Kent)** như một món quà mở cho cộng đồng người Việt yêu Obsidian & PKM.
-Mọi góp ý / PR cải tiến khung đều được hoan nghênh. Nếu thấy hữu ích, hãy ⭐ repo để nhiều người biết tới nhé!
+- [openclaw-setup](https://github.com/tuanminhhole/openclaw-setup): dựng bot AI miễn phí trên Telegram, Zalo, Messenger bằng một giao diện web.
+- [openclaw-zalo-connect](https://github.com/tuanminhhole/openclaw-zalo-connect): kênh Zalo cá nhân cho bot, đăng nhập bằng QR.
+- [openclaw-zalo-mod](https://github.com/tuanminhhole/openclaw-zalo-mod): quản lý nhóm Zalo không tốn token.
+- [openclaw-fb-messenger](https://github.com/tuanminhhole/openclaw-fb-messenger): kênh Facebook Messenger cho bot.
+- [openclaw-learning-memory](https://github.com/tuanminhhole/openclaw-learning-memory): bộ nhớ nạp vào mọi lượt cho bot.
 
 ---
-
-## 🦞 Hệ sinh thái OpenClaw (cùng tác giả)
-
-Bộ khung này hợp nhất với **OpenClaw** — AI Agent mã nguồn mở. Các repo liên quan để bạn dựng "bộ não tự vận hành" hoàn chỉnh:
-
-**🚀 Cài đặt & hạ tầng**
-- [openclaw-setup](https://github.com/tuanminhhole/openclaw-setup) — Setup AI bot miễn phí bằng OpenClaw + Google Gemini (Telegram/Docker)
-
-**🔌 Plugin (runtime)**
-- [openclaw-telegram-multibot-relay](https://github.com/tuanminhhole/openclaw-telegram-multibot-relay) — Multibot Telegram relay, delegation & cron nhắc lịch native
-- [openclaw-zalo-mod](https://github.com/tuanminhhole/openclaw-zalo-mod) — Quản lý nhóm Zalo zero-token (slash command, anti-spam, warn, memory)
-- [openclaw-browser-automation](https://github.com/tuanminhhole/openclaw-browser-automation) — Smart Search & Browser Automation
-- [openclaw-facebook-crawler](https://github.com/tuanminhhole/openclaw-facebook-crawler) — Crawl dữ liệu Facebook
-- [openclaw-n8n-facebook-poster](https://github.com/tuanminhhole/openclaw-n8n-facebook-poster) — Tự động đăng Facebook qua n8n
-
-**🧩 Skill**
-- [openclaw-skill-super-memory](https://github.com/tuanminhhole/openclaw-skill-super-memory) — Bộ nhớ nâng cao cho agent
-- [openclaw-skill-infographic](https://github.com/tuanminhhole/openclaw-skill-infographic) — Tạo infographic
-- [openclaw-skill-zalo-sticker-mention](https://github.com/tuanminhhole/openclaw-skill-zalo-sticker-mention) — Sticker & mention trên Zalo
 
 <div align="center">
-<sub>🧠 <b>vietbrain</b> · một phần của hệ sinh thái <a href="https://github.com/tuanminhhole">tuanminhhole (Kent)</a> · MIT License</sub>
+
+<a href="https://monkeytech.vn"><img src="https://monkeytech.vn/brand/monkeytech/monkeytech-icon-128.webp?v=3" width="40" alt="MonkeyTech"></a>
+
+<sub><b>vietbrain</b> · một sản phẩm mở của <a href="https://monkeytech.vn">MonkeyTech</a> · MIT License</sub>
+
+<sub>
+<a href="https://zalo.me/0374692680">Zalo</a> ·
+<a href="https://www.facebook.com/monkeytech.vn">Facebook</a> ·
+<a href="https://t.me/monkeytech_vn">Telegram</a> ·
+<a href="https://www.youtube.com/@monkeytech-vn">YouTube</a> ·
+<a href="https://www.tiktok.com/@monkeytech.vn">TikTok</a> ·
+<a href="https://github.com/tuanminhhole">GitHub</a>
+</sub>
+
+<sub>Công ty TNHH Giải pháp Công nghệ MonkeyTech · info@monkeytech.vn · 0374 692 680</sub>
+
 </div>

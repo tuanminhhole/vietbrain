@@ -16,3 +16,14 @@ desktop.ini
 # --- Tạm ---
 *.tmp
 *~
+
+# skill bên thứ ba, cài bằng ./cai-skill.sh
+.agents/skills/design-taste-frontend/
+.agents/skills/impeccable/
+
+# --- Dữ liệu riêng của bạn, không đưa lên repo ---
+__pycache__/
+.agents/skills/tao-pdf-nhan-dien/nhan-dien.md
+.agents/skills/tra-cuu-phap-luat/resources/van-ban-hien-hanh.md
+.agents/skills/tra-cuu-phap-luat/tools/da-thay.json
+.agents/skills/tra-cuu-phap-luat/resources/legal_phase_*.md

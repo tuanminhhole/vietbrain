@@ -14,8 +14,8 @@ _Trang điều hành việc sản xuất nội dung. Bản đồ đầy đủ: [
 ---
 
 ## 🔄 Dây chuyền sản xuất
-- **Nháp** → [[02_brain_content/0_Nháp/|📝 0_Nháp]] (đang viết, chưa đăng)
-- **Đã đăng** → [[02_brain_content/1_Đã_đăng/|✅ 1_Đã_đăng]] (kho bài đã xuất bản)
+- **Nháp** → thư mục `0_Nháp/` (đang viết, chưa đăng)
+- **Đã đăng** → thư mục `1_Đã_đăng/` (kho bài đã xuất bản)
 
 ## 📝 Nháp đang viết (Dataview)
 ```dataview

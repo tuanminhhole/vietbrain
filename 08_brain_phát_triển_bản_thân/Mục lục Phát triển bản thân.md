@@ -10,7 +10,6 @@ tags:
 
 # Phòng Phát triển bản thân
 
-_
 
 ## 📒 Ghi chú trong phòng
 ```dataview

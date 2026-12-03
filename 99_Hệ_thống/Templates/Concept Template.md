@@ -20,7 +20,7 @@ tags:
 *Ví dụ minh họa liên hệ tới công việc/dự án của bạn.*
 -
 
-## 🔗 Connections (Liên kết — tối thiểu 3)
+## 🔗 Connections (Liên kết - tối thiểu 3)
 -
 -
 -

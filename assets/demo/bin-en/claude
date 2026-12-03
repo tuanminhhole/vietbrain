@@ -1,0 +1,15 @@
+#!/bin/bash
+O='\e[38;5;208m'; D='\e[2m'; B='\e[1m'; R='\e[0m'; G='\e[32m'; X='\e[31m'
+printf "${O}${B} ▐ Claude Code${R}  ${D}v2.1 · ~/Project/shop-api${R}\n"
+printf "${D} Loaded CONTEXT.md · AGENTS.md · TASKS.md${R}\n\n"
+printf "${O}›${R} "; read -r q
+printf "\n"
+_say <<EOT
+${D}Reading the In progress block in TASKS.md...${R}
+${B}Working on:${R} orders API, branch ${G}lane/dev1${R} @ 3f2a1c9
+${B}Done:${R} orders schema, migration 004
+${B}Next step:${R} write the POST /orders handler, then run ${G}npm test${R}
+EOT
+sleep 1.3
+printf "\n${X}✗ Quota reached for this session.${R} ${D}In progress block in TASKS.md updated.${R}\n\n"
+sleep 1.6

@@ -1,0 +1,13 @@
+#!/bin/bash
+C='\e[36m'; D='\e[2m'; B='\e[1m'; R='\e[0m'; G='\e[32m'
+printf "${C}${B} ◆ Codex${R}  ${D}~/Project/shop-api${R}\n"
+printf "${D} Loaded CONTEXT.md · AGENTS.md · TASKS.md${R}\n\n"
+printf "${C}›${R} "; read -r q
+printf "\n"
+_say <<EOT
+${D}Reading TASKS.md, In progress block written by Claude at 14:02...${R}
+${B}Picking up at:${R} write the POST /orders handler on ${G}lane/dev1${R}
+${B}Already decided:${R} Postgres, keep the table name ${G}orders${R}
+${B}Check:${R} ${G}npm test${R} before reporting done. Start now?
+EOT
+sleep 3

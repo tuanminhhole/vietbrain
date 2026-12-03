@@ -10,7 +10,6 @@ tags:
 
 # Phòng Tài chính
 
-_
 
 ## 📒 Ghi chú trong phòng
 ```dataview

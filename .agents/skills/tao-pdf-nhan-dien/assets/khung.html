@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>{{TIEU_DE}}</title>
+<style>
+/* 1. Dán khối @font-face từ `python3 font-css.py` vào đây. Không dùng <link> tới Google Fonts. */
+{{FONT_CSS}}
+
+/* 2. Màu lấy từ nhan-dien.md */
+:root {
+  --chinh: {{MAU_CHINH}};
+  --nhan: {{MAU_NHAN}};
+  --nen-bang: {{MAU_NEN_BANG}};
+  --chu: #1a1a1a;
+  --xam: #666;
+}
+
+@page { size: A4; margin: 14mm 16mm 16mm; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: '{{FONT}}', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--chu);
+}
+b, strong, th, h1, h2, h3 { font-weight: 600; }
+table { border-collapse: collapse; width: 100%; }
+td, th { vertical-align: top; }
+
+/* 3. Letterhead: bố cục ngang bằng <table>, không dùng flex (wkhtmltopdf không hiểu flex) */
+/* 3a. Tầng đối ngoại: banner màu chính full-width, có email/hotline */
+table.lh-doi-ngoai { background: var(--chinh); color: #fff; }
+table.lh-doi-ngoai td { padding: 12px 16px; }
+table.lh-doi-ngoai .logo { width: 76px; }
+table.lh-doi-ngoai .logo img { width: 66px; display: block; }
+table.lh-doi-ngoai .ten { font-size: 16px; font-weight: 600; letter-spacing: .3px; color: var(--nhan); }
+table.lh-doi-ngoai .tagline { font-size: 11.5px; font-style: italic; opacity: .95; margin: 1px 0 4px; }
+table.lh-doi-ngoai .phu { font-size: 11px; opacity: .9; }
+table.lh-doi-ngoai .phu b { color: var(--nhan); font-weight: 500; }
+
+/* 3b. Tầng nội bộ: khối gọn bên trái + Quốc hiệu bên phải, không email/hotline */
+table.lh-noi-bo td { padding: 0; }
+table.lh-noi-bo .logo { width: 20mm; }
+table.lh-noi-bo .logo img { width: 20mm; display: block; }
+table.lh-noi-bo .cty { padding-left: 8px; font-size: 11.5px; line-height: 1.35; }
+table.lh-noi-bo .cty b { display: block; font-size: 12px; text-transform: uppercase; }
+table.lh-noi-bo .quoc-hieu { width: 48%; text-align: center; font-size: 11.5px; line-height: 1.35; }
+table.lh-noi-bo .quoc-hieu b { display: block; }
+table.lh-noi-bo .quoc-hieu .tieu-ngu { display: inline-block; border-bottom: 1px solid var(--chu); padding-bottom: 1px; font-weight: 600; }
+
+/* 4. Tiêu đề tài liệu */
+h1 {
+  margin: 16px 0 2px;
+  font-size: 22px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--chinh);
+  letter-spacing: .5px;
+}
+.thanh { width: 120px; height: 3px; margin: 4px auto 6px; background: linear-gradient(90deg, var(--nhan), transparent); }
+.so-hieu { text-align: center; font-size: 12px; color: var(--xam); margin-bottom: 10px; }
+
+/* 5. Khối thông tin Bên A / Bên B: nhãn sát giá trị, không viền */
+.ben { break-inside: avoid; margin: 8px 0; }
+.ben h3 { margin: 0 0 3px; font-size: 14px; color: var(--chinh); }
+.ben td { padding: .5px 0; font-size: 12.4px; }
+.ben td.nhan { width: 92px; white-space: nowrap; color: var(--xam); }
+.ben td.gt b { color: var(--nhan); font-weight: 500; }
+.ben small { color: var(--xam); }
+
+/* 6. Điều khoản: ngắt trang có nghĩa */
+h2 { font-size: 13.5px; margin: 12px 0 4px; color: var(--chinh); break-after: avoid; }
+.dieu { break-inside: avoid; }
+.dieu ul, .dieu ol { margin: 2px 0 4px 18px; padding: 0; }
+.dieu li { margin: 1px 0; }
+
+/* 7. Bảng số liệu: viền + nền kem ở tiêu đề, chỉ dùng cho bảng số */
+table.bang { break-inside: avoid; margin: 6px 0; font-size: 12.4px; }
+table.bang th, table.bang td { border: 1px solid #cfcfcf; padding: 4px 6px; }
+table.bang th { background: var(--chinh); color: #fff; text-align: left; }
+table.bang td.stt { color: var(--nhan); font-weight: 500; }
+table.bang td.so, table.bang th.so { text-align: right; white-space: nowrap; }
+table.bang tr.tong td { font-weight: 600; background: var(--nen-bang); }
+table.bang tr.tong td.so { color: var(--nhan); }
+.bang-chu { font-size: 12.4px; color: var(--xam); margin: 2px 0 8px; }
+.bang-chu i { color: var(--chu); }
+p.ngay { font-style: italic; }
+
+/* 8. Ô QR thanh toán: 1/3 trái QR, 2/3 phải thông tin */
+table.qr { break-inside: avoid; border: 1px solid #cfcfcf; margin: 10px 0; }
+table.qr td { padding: 8px 10px; }
+table.qr td.ma { width: 118px; text-align: center; border-right: 1px dashed #bbb; font-size: 10.5px; color: var(--xam); }
+table.qr td.ma img { width: 104px; display: block; margin: 0 auto 3px; }
+table.qr td.tt { font-size: 12.4px; }
+table.qr td.tt .tien { font-size: 18px; font-weight: 600; color: var(--nhan); }
+
+/* 9. Ghi chú: gộp một khung, ngắn */
+.canhbao { break-inside: avoid; border-left: 3px solid var(--nhan); background: var(--nen-bang); padding: 6px 10px; font-size: 11.5px; margin: 10px 0; }
+
+/* 10. Khối ký: hai ô 46|8|46 cho văn bản hai bên, một ô canh phải 54|46 cho chứng từ một bên phát hành */
+table.ky { break-inside: avoid; margin-top: 18px; }
+table.ky td.o { text-align: center; font-size: 12px; }
+table.ky td.o b { display: block; text-transform: uppercase; color: var(--chinh); }
+table.ky td.o i { display: block; color: var(--xam); font-size: 11px; }
+table.ky td.o .trong { height: 40px; }
+table.ky td.o .ten { font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- ===== LETTERHEAD: giữ MỘT trong hai khối dưới, xoá khối kia ===== -->
+
+<!-- Tầng đối ngoại (hợp đồng, báo giá, biên bản nghiệm thu, đề nghị thanh toán gửi khách) -->
+<table class="lh-doi-ngoai">
+  <tr>
+    <td class="logo"><img src="data:image/png;base64,{{LOGO_DOI_NGOAI_B64}}" alt=""></td>
+    <td>
+      <div class="ten">{{TEN_CONG_TY}}</div>
+      <div class="tagline">{{TAGLINE}}</div>
+      <div class="phu"><b>MST</b> {{MA_SO_THUE}} &nbsp;·&nbsp; {{DIA_CHI_NGAN}}</div>
+      <div class="phu"><b>Email</b> {{EMAIL}} &nbsp;·&nbsp; <b>Hotline</b> {{HOTLINE}} &nbsp;·&nbsp; {{WEBSITE}}</div>
+    </td>
+  </tr>
+</table>
+
+<!-- Tầng nội bộ (phiếu thu, phiếu chi, giấy đề nghị, biên bản nội bộ, quyết định) -->
+<!--
+<table class="lh-noi-bo">
+  <tr>
+    <td class="logo"><img src="data:image/png;base64,{{LOGO_NOI_BO_B64}}" alt=""></td>
+    <td class="cty">
+      <b>{{TEN_CONG_TY}}</b>
+      MST: {{MA_SO_THUE}}<br>
+      {{DIA_CHI_NGAN}}
+    </td>
+    <td class="quoc-hieu">
+      <b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b>
+      <span class="tieu-ngu">Độc lập - Tự do - Hạnh phúc</span>
+    </td>
+  </tr>
+</table>
+-->
+
+<h1>{{TIEU_DE}}</h1>
+<div class="thanh"></div>
+<div class="so-hieu">Số: {{SO_HIEU}}</div>
+
+<p class="ngay">Hôm nay, ngày {{NGAY}}, tại {{NOI}}, chúng tôi gồm:</p>
+
+<div class="ben">
+  <h3>BÊN A (Bên mua): {{TEN_BEN_A}}</h3>
+  <table>
+    <tr><td class="nhan">Đại diện</td><td class="gt">: <b>{{DAI_DIEN_A}}</b> - {{CHUC_VU_A}}</td></tr>
+    <tr><td class="nhan">Địa chỉ</td><td class="gt">: {{DIA_CHI_A}}</td></tr>
+    <tr><td class="nhan">Mã số thuế</td><td class="gt">: {{MST_A}}</td></tr>
+    <tr><td class="nhan">Điện thoại</td><td class="gt">: {{DT_A}}</td></tr>
+  </table>
+</div>
+
+<div class="ben">
+  <h3>BÊN B (Bên bán): {{TEN_CONG_TY}}</h3>
+  <table>
+    <tr><td class="nhan">Đại diện</td><td class="gt">: <b>{{DAI_DIEN}}</b> - {{CHUC_VU}}</td></tr>
+    <tr><td class="nhan">Địa chỉ</td><td class="gt">: {{DIA_CHI_DAY_DU}}</td></tr>
+    <tr><td class="nhan">Mã số thuế</td><td class="gt">: {{MA_SO_THUE}}</td></tr>
+    <tr><td class="nhan">Tài khoản</td><td class="gt">: {{SO_TAI_KHOAN}} - {{NGAN_HANG_TEN}}</td></tr>
+  </table>
+</div>
+
+<div class="dieu">
+  <h2>Điều 1. Nội dung</h2>
+  <p>...</p>
+</div>
+
+<table class="bang">
+  <tr><th>STT</th><th>Nội dung</th><th class="so">SL</th><th>Đơn vị</th><th class="so">Đơn giá</th><th class="so">Thành tiền</th></tr>
+  <tr><td class="stt">1</td><td>...</td><td class="so">1</td><td>gói</td><td class="so">0</td><td class="so">0</td></tr>
+  <tr class="tong"><td colspan="5">TỔNG GIÁ TRỊ (đơn vị: đồng)</td><td class="so">0</td></tr>
+</table>
+<div class="bang-chu">Bằng chữ: <i>{{BANG_CHU}}</i></div>
+
+<!-- Ô QR: chỉ cho đề nghị thanh toán / báo giá có khoản cọc. Ảnh từ vietqr.py -->
+<!--
+<table class="qr">
+  <tr>
+    <td class="ma"><img src="data:image/png;base64,{{QR_B64}}" alt="">Quét bằng app ngân hàng</td>
+    <td class="tt">
+      {{NGAN_HANG_TEN}}<br>
+      Số TK: <b>{{SO_TAI_KHOAN}}</b> · Chủ TK: {{CHU_TAI_KHOAN}}<br>
+      <span class="tien">{{SO_TIEN}} đ</span><br>
+      Nội dung: <b>{{NOI_DUNG_CK}}</b>
+    </td>
+  </tr>
+</table>
+<div class="canhbao">Quét mã QR là có sẵn số tiền và nội dung; chuyển thủ công vui lòng ghi đúng nội dung trên. Hoá đơn GTGT phát hành sau khi nhận đủ thanh toán, bản in này không phải hoá đơn.</div>
+-->
+
+<div class="dieu ket">
+  <h2>Điều cuối. Hiệu lực</h2>
+  <p>Hợp đồng gồm {{SO_TRANG}} trang, lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản.</p>
+
+  <!-- Văn bản hai bên ký: 46 | 8 | 46 -->
+  <table class="ky">
+    <tr>
+      <td class="o" style="width:46%"><b>Đại diện Bên A</b><i>(Ký, ghi rõ họ tên, đóng dấu)</i><div class="trong"></div><span class="ten">{{DAI_DIEN_A}}</span></td>
+      <td style="width:8%"></td>
+      <td class="o" style="width:46%"><b>Đại diện Bên B</b><i>(Ký, ghi rõ họ tên, đóng dấu)</i><div class="trong"></div><span class="ten">{{DAI_DIEN}}</span></td>
+    </tr>
+  </table>
+
+  <!-- Chứng từ một bên phát hành: một ô canh phải 54 | 46
+  <table class="ky">
+    <tr>
+      <td style="width:54%">&nbsp;</td>
+      <td class="o" style="width:46%"><b>Đại diện {{TEN_CONG_TY}}</b><i>(Ký, ghi rõ họ tên)</i><div class="trong"></div><span class="ten">{{DAI_DIEN}}</span></td>
+    </tr>
+  </table>
+  -->
+</div>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+#!/bin/bash
+while IFS= read -r line; do printf '%b\n' "$line"; sleep 0.4; done

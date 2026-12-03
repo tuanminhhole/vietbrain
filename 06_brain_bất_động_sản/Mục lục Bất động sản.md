@@ -10,7 +10,6 @@ tags:
 
 # Phòng Bất động sản
 
-_
 
 ## 📒 Ghi chú trong phòng
 ```dataview

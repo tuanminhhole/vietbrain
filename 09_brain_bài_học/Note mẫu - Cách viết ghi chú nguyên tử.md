@@ -25,10 +25,10 @@ Ghi chú nguyên tử là ghi chú chỉ chứa **một ý tưởng duy nhất**
 - Thay vì 1 note dài "Mọi thứ về đầu tư", hãy tách: `Lãi kép là gì`, `Quy tắc 72`, `Phân bổ tài sản theo tuổi`...
 - Mỗi note nhỏ này sống ở phòng `05_brain_tài_chính/` và liên kết chéo nhau.
 
-## 🔗 Connections (Liên kết — tối thiểu 3)
-- [[99_Hệ_thống/vault-constitution|📜 Hiến pháp Vault]]
+## 🔗 Connections (Liên kết - tối thiểu 3)
+- [[Hiến pháp vault]]
 - [[09_brain_bài_học/Mục lục Bài học|🎓 Phòng Bài học]]
 - [[50_Bản_đồ/Trang chủ|🎛️ Trang chủ]]
 
 ## 📖 Sources (Nguồn)
-- *Niklas Luhmann — phương pháp Zettelkasten.*
+- *Niklas Luhmann - phương pháp Zettelkasten.*

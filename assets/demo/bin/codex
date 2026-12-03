@@ -1,0 +1,13 @@
+#!/bin/bash
+C='\e[36m'; D='\e[2m'; B='\e[1m'; R='\e[0m'; G='\e[32m'
+printf "${C}${B} ◆ Codex${R}  ${D}~/Project/shop-api${R}\n"
+printf "${D} Đã nạp CONTEXT.md · AGENTS.md · TASKS.md${R}\n\n"
+printf "${C}›${R} "; read -r q
+printf "\n"
+_say <<EOT
+${D}Đọc TASKS.md, khối Đang dở do Claude ghi lúc 14:02...${R}
+${B}Làm tiếp từ bước:${R} viết handler POST /orders trên ${G}lane/dev1${R}
+${B}Không hỏi lại:${R} dùng Postgres, giữ tên bảng ${G}orders${R}
+${B}Kiểm:${R} ${G}npm test${R} trước khi báo xong. Bắt đầu nhé?
+EOT
+sleep 3

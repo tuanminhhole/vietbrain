@@ -10,7 +10,6 @@ tags:
 
 # Phòng Open Source
 
-_
 
 ## 📒 Ghi chú trong phòng
 ```dataview
